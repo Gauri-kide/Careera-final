@@ -1,0 +1,136 @@
+id,email,name,college,branch,year,interests,created_at
+1,user1@student.edu,Sara Gupta,NIT Trichy,IT,2,"machine learning,artificial intelligence,deep learning,neural networks",2026-01-14
+2,user2@student.edu,Megha Bansal,Mumbai University,ECE,2,"data science,analytics,machine learning",2026-08-19
+3,user3@student.edu,Kavya Singh,IIT Madras,Electrical,2,"web development,frontend",2026-03-26
+4,user4@student.edu,Sara Joshi,NIT Trichy,Civil,4,"data science,analytics,visualization,python",2026-10-23
+5,user5@student.edu,Sandeep Bhat,Delhi University,CSE,2,"data science,analytics,visualization,python",2026-08-09
+6,user6@student.edu,Pooja Joshi,BITS Pilani,IT,3,"innovation,entrepreneurship,cloud computing,kubernetes",2026-08-07
+7,user7@student.edu,Aadhya Sharma,Delhi University,Mechanical,1,"data science,analytics,machine learning",2026-04-26
+8,user8@student.edu,Zara Malhotra,IIT Delhi,IT,4,"mobile apps,ios,coding",2026-09-18
+9,user9@student.edu,Sandeep Chopra,IIT Madras,IT,4,"machine learning,artificial intelligence",2026-01-20
+10,user10@student.edu,Megha Rao,MIT Manipal,Electrical,4,"machine learning,artificial intelligence,deep learning,neural networks",2026-05-22
+11,user11@student.edu,Aryan Joshi,Bangalore Institute of Technology,CSE,2,"web development,frontend,backend",2026-09-26
+12,user12@student.edu,Aparna Malhotra,IIT Delhi,CSE,4,"web development,frontend",2026-09-28
+13,user13@student.edu,Pankaj Mishra,BITS Pilani,Civil,2,"backend,infrastructure,ios",2026-01-09
+14,user14@student.edu,Renu Menon,BITS Pilani,CSE,1,"data science,analytics,visualization",2026-03-22
+15,user15@student.edu,Neha Singh,IIT Delhi,Mechanical,4,"web development,frontend,backend,javascript",2026-09-03
+16,user16@student.edu,Vikram Menon,IIT Madras,ECE,3,"machine learning,artificial intelligence,deep learning",2026-09-20
+17,user17@student.edu,Naina Singh,IIT Delhi,Electrical,4,"web development,frontend,coding",2026-10-21
+18,user18@student.edu,Priyanka Mishra,BITS Pilani,Mechanical,4,"devops,research",2026-08-05
+19,user19@student.edu,Anand Chopra,Bangalore Institute of Technology,IT,2,"statistics,javascript,software engineering",2026-07-09
+20,user20@student.edu,Neha Desai,IIT Delhi,CSE,3,"entrepreneurship,startups,business,innovation",2026-02-13
+21,user21@student.edu,Manish Kumar,IIT Madras,CSE,3,"mobile apps,ios",2026-06-30
+22,user22@student.edu,Pankaj Bansal,MIT Manipal,ECE,4,"infrastructure,artificial intelligence,business,research",2026-07-16
+23,user23@student.edu,Anjali Gupta,NIT Trichy,Mechanical,3,"data science,analytics,visualization",2026-09-21
+24,user24@student.edu,Rohan Kumar,MIT Manipal,IT,3,"machine learning,artificial intelligence,deep learning,neural networks",2026-08-22
+25,user25@student.edu,Sujit Malhotra,Delhi University,ECE,2,"mobile apps,ios,coding",2026-01-23
+26,user26@student.edu,Aadhya Sharma,MIT Manipal,ECE,4,"data science,analytics,visualization,python",2026-09-05
+27,user27@student.edu,Sujit Singh,MIT Manipal,IT,2,"mobile apps,ios",2025-12-23
+28,user28@student.edu,Suresh Bhat,MIT Manipal,Mechanical,2,"machine learning,artificial intelligence,deep learning,neural networks",2026-10-02
+29,user29@student.edu,Amit Sharma,Delhi University,IT,4,"machine learning,artificial intelligence,deep learning",2026-06-16
+30,user30@student.edu,Megha Chopra,IIT Delhi,CSE,1,"machine learning,artificial intelligence,deep learning,neural networks",2026-08-13
+31,user31@student.edu,Aparna Chopra,IIT Madras,Mechanical,2,"data science,analytics,machine learning",2026-05-24
+32,user32@student.edu,Swati Malhotra,IIT Bombay,ECE,4,"mobile apps,frontend",2026-04-03
+33,user33@student.edu,Simran Malhotra,IIT Madras,IT,4,"entrepreneurship,startups,leadership",2026-10-16
+34,user34@student.edu,Mahesh Singh,Mumbai University,CSE,4,"infrastructure,ios,devops",2026-07-07
+35,user35@student.edu,Pankaj Rao,Mumbai University,ECE,2,"kubernetes,fullstack,android",2026-09-23
+36,user36@student.edu,Manish Reddy,MIT Manipal,ECE,4,"entrepreneurship,startups,business,innovation",2026-08-30
+37,user37@student.edu,Karan Patel,IIT Bombay,Civil,3,"mobile apps,ios,android,flutter",2026-05-21
+38,user38@student.edu,Karan Patel,Mumbai University,CSE,3,"python,flutter",2026-01-26
+39,user39@student.edu,Pankaj Desai,Delhi University,Electrical,4,"flutter,neural networks,software engineering,backend",2026-05-28
+40,user40@student.edu,Anjali Iyer,MIT Manipal,IT,2,"web development,frontend,backend",2026-04-17
+41,user41@student.edu,Ananya Menon,Delhi University,Mechanical,3,"kubernetes,react native,analytics,javascript",2026-07-11
+42,user42@student.edu,Mahesh Verma,IIT Bombay,ECE,3,"web development,frontend,coding",2025-12-08
+43,user43@student.edu,Swati Iyer,BITS Pilani,IT,2,"data science,analytics",2026-10-05
+44,user44@student.edu,Sara Menon,BITS Pilani,Electrical,4,"machine learning,artificial intelligence",2026-02-17
+45,user45@student.edu,Rajesh Singh,Mumbai University,IT,2,"web development,frontend,backend,javascript",2026-02-05
+46,user46@student.edu,Sara Gupta,Bangalore Institute of Technology,Electrical,3,"web development,frontend",2026-01-15
+47,user47@student.edu,Seema Mishra,Bangalore Institute of Technology,ECE,4,"software engineering,startups,devops",2025-12-06
+48,user48@student.edu,Priyanka Malhotra,NIT Trichy,Mechanical,1,"machine learning,artificial intelligence,data science",2026-06-04
+49,user49@student.edu,Divya Gupta,IIT Madras,IT,3,"machine learning,artificial intelligence,deep learning,neural networks",2026-08-11
+50,user50@student.edu,Shreya Chopra,Bangalore Institute of Technology,Mechanical,1,"data science,analytics,visualization",2026-03-27
+51,user51@student.edu,Anand Sharma,Mumbai University,Mechanical,1,"web development,frontend,coding",2026-05-01
+52,user52@student.edu,Rahul Chopra,BITS Pilani,Mechanical,2,"web development,frontend,backend",2026-03-19
+53,user53@student.edu,Swati Reddy,IIT Madras,Mechanical,4,"web development,frontend,backend,javascript",2025-12-14
+54,user54@student.edu,Kavya Sinha,IIT Madras,CSE,2,"android,business,software engineering,data science",2026-05-14
+55,user55@student.edu,Disha Menon,NIT Trichy,CSE,3,"machine learning,artificial intelligence,deep learning",2026-01-25
+56,user56@student.edu,Sandeep Sharma,BITS Pilani,IT,4,"backend,artificial intelligence",2025-12-14
+57,user57@student.edu,Aisha Bansal,BITS Pilani,Mechanical,4,"machine learning,artificial intelligence,deep learning,neural networks",2026-04-23
+58,user58@student.edu,Tanvi Singh,IIT Madras,ECE,2,"machine learning,artificial intelligence,deep learning,neural networks",2026-10-15
+59,user59@student.edu,Anjali Rao,IIT Bombay,Civil,4,"mobile apps,ios,android",2025-12-11
+60,user60@student.edu,Ravi Kapoor,IIT Bombay,Civil,4,"machine learning,artificial intelligence,deep learning",2026-05-04
+61,user61@student.edu,Manish Desai,IIT Delhi,Mechanical,4,"data science,analytics",2026-09-04
+62,user62@student.edu,Tanvi Gupta,Mumbai University,IT,4,"web development,frontend,backend",2025-11-29
+63,user63@student.edu,Rahul Mishra,Bangalore Institute of Technology,Mechanical,4,"machine learning,artificial intelligence,data science",2025-12-29
+64,user64@student.edu,Pooja Kumar,NIT Trichy,Mechanical,2,"machine learning,artificial intelligence,data science",2026-03-05
+65,user65@student.edu,Priya Mishra,Delhi University,IT,3,"data science,analytics,visualization",2026-04-30
+66,user66@student.edu,Anand Bhat,MIT Manipal,CSE,3,"cloud computing,devops,aws,kubernetes",2026-07-23
+67,user67@student.edu,Priyanka Chopra,BITS Pilani,Electrical,3,"machine learning,artificial intelligence,data science",2026-02-19
+68,user68@student.edu,Varun Reddy,BITS Pilani,ECE,4,"web development,frontend,backend",2026-04-23
+69,user69@student.edu,Seema Chopra,Delhi University,ECE,4,"web development,frontend,backend",2026-06-12
+70,user70@student.edu,Siddharth Desai,IIT Bombay,Electrical,3,"web development,frontend,backend,javascript",2026-07-26
+71,user71@student.edu,Disha Bansal,MIT Manipal,Civil,2,"machine learning,artificial intelligence,data science",2026-09-07
+72,user72@student.edu,Pooja Iyer,IIT Delhi,Electrical,3,"cloud computing,devops,aws",2026-06-10
+73,user73@student.edu,Anand Gupta,Bangalore Institute of Technology,CSE,4,"machine learning,artificial intelligence,deep learning",2026-01-08
+74,user74@student.edu,Pooja Patel,NIT Trichy,Mechanical,2,"web development,frontend,backend",2026-09-25
+75,user75@student.edu,Swati Patel,IIT Madras,IT,4,"web development,frontend,backend,javascript",2026-05-26
+76,user76@student.edu,Sandeep Menon,BITS Pilani,Civil,3,"machine learning,artificial intelligence,deep learning,neural networks",2026-03-16
+77,user77@student.edu,Zara Bansal,IIT Delhi,Civil,4,"web development,frontend,backend",2026-09-08
+78,user78@student.edu,Karan Kumar,IIT Madras,IT,2,"entrepreneurship,startups",2026-09-20
+79,user79@student.edu,Yash Mishra,NIT Trichy,CSE,2,"machine learning,artificial intelligence,deep learning,neural networks",2026-06-06
+80,user80@student.edu,Varun Bhat,BITS Pilani,Mechanical,2,"data science,analytics,visualization,python",2026-07-05
+81,user81@student.edu,Aditya Iyer,NIT Trichy,Mechanical,2,"backend,aws",2026-05-26
+82,user82@student.edu,Sujit Menon,Delhi University,Civil,2,"web development,startups,business,artificial intelligence",2026-09-12
+83,user83@student.edu,Aparna Sharma,NIT Trichy,Civil,1,"machine learning,artificial intelligence,deep learning,neural networks",2026-07-31
+84,user84@student.edu,Pooja Bansal,Mumbai University,Electrical,4,"web development,frontend,backend",2026-09-12
+85,user85@student.edu,Pankaj Singh,IIT Madras,ECE,3,"web development,frontend,backend",2026-02-17
+86,user86@student.edu,Karan Desai,IIT Bombay,Mechanical,4,"artificial intelligence,statistics,business,leadership",2026-10-28
+87,user87@student.edu,Neha Rao,MIT Manipal,ECE,4,"data science,analytics,visualization",2026-02-15
+88,user88@student.edu,Ananya Bhat,MIT Manipal,IT,4,"data science,analytics,machine learning",2026-03-18
+89,user89@student.edu,Suresh Kapoor,BITS Pilani,Electrical,2,"mobile apps,ios",2026-01-19
+90,user90@student.edu,Pooja Singh,Bangalore Institute of Technology,CSE,4,"machine learning,artificial intelligence",2026-08-11
+91,user91@student.edu,Manish Bhat,Mumbai University,Mechanical,4,"web development,frontend,coding",2026-06-26
+92,user92@student.edu,Dhruv Kapoor,MIT Manipal,Electrical,4,"web development,frontend",2026-09-23
+93,user93@student.edu,Shaurya Desai,MIT Manipal,ECE,4,"machine learning,artificial intelligence,data science",2026-06-06
+94,user94@student.edu,Aparna Mishra,IIT Madras,Mechanical,3,"data science,analytics,machine learning",2026-05-05
+95,user95@student.edu,Deepak Sinha,Delhi University,IT,4,"web development,frontend,coding",2026-06-28
+96,user96@student.edu,Amit Desai,Bangalore Institute of Technology,Electrical,4,"data science,analytics,visualization",2026-04-16
+97,user97@student.edu,Sana Mishra,IIT Delhi,IT,3,"web development,frontend,backend,javascript",2025-12-30
+98,user98@student.edu,Rohan Joshi,Bangalore Institute of Technology,CSE,4,"web development,frontend,backend",2026-04-02
+99,user99@student.edu,Shreya Kapoor,Mumbai University,Electrical,1,"visualization,innovation",2026-05-13
+100,user100@student.edu,Deepak Desai,Bangalore Institute of Technology,Civil,1,"cloud computing,devops,software engineering",2026-09-23
+101,user101@student.edu,Varun Kumar,Mumbai University,CSE,4,"machine learning,artificial intelligence,deep learning",2026-09-07
+102,user102@student.edu,Amit Desai,IIT Delhi,ECE,3,"web development,frontend",2026-03-22
+103,user103@student.edu,Swati Verma,IIT Madras,IT,1,"machine learning,artificial intelligence,deep learning,neural networks",2026-04-16
+104,user104@student.edu,Sana Malhotra,Bangalore Institute of Technology,Electrical,2,"data science,analytics,visualization,python",2026-06-20
+105,user105@student.edu,Sara Iyer,MIT Manipal,IT,1,"data science,analytics,machine learning",2026-05-05
+106,user106@student.edu,Anand Bhat,Bangalore Institute of Technology,ECE,2,"entrepreneurship,startups,business",2026-04-15
+107,user107@student.edu,Harshit Nair,NIT Trichy,Electrical,2,"cloud computing,devops,aws",2026-04-09
+108,user108@student.edu,Anya Patel,Bangalore Institute of Technology,ECE,4,"machine learning,artificial intelligence,deep learning,neural networks",2026-07-03
+109,user109@student.edu,Siddharth Kapoor,NIT Trichy,Electrical,4,"data science,analytics,visualization,python",2026-08-19
+110,user110@student.edu,Gaurav Gupta,IIT Bombay,ECE,3,"artificial intelligence,kubernetes,startups,neural networks",2026-03-30
+111,user111@student.edu,Sujit Nair,MIT Manipal,Civil,4,"machine learning,artificial intelligence,deep learning,neural networks",2026-08-05
+112,user112@student.edu,Ashok Iyer,Delhi University,CSE,3,"machine learning,artificial intelligence,data science",2026-09-20
+113,user113@student.edu,Karan Chopra,IIT Bombay,Mechanical,3,"react native,neural networks,business,analytics",2026-06-16
+114,user114@student.edu,Riya Singh,BITS Pilani,Mechanical,1,"data science,analytics,machine learning",2026-01-14
+115,user115@student.edu,Arjun Sinha,NIT Trichy,Electrical,3,"web development,frontend,backend,javascript",2026-08-18
+116,user116@student.edu,Aisha Singh,BITS Pilani,Civil,2,"machine learning,artificial intelligence,deep learning",2026-03-10
+117,user117@student.edu,Sakshi Menon,NIT Trichy,CSE,4,"research,deep learning,cloud computing,web development",2026-07-09
+118,user118@student.edu,Neha Reddy,NIT Trichy,IT,4,"cloud computing,neural networks,mobile apps",2026-03-10
+119,user119@student.edu,Yash Sharma,IIT Delhi,ECE,2,"machine learning,artificial intelligence,deep learning,neural networks",2026-08-25
+120,user120@student.edu,Ananya Bansal,BITS Pilani,IT,3,"cloud computing,devops,aws,kubernetes",2026-08-14
+121,user121@student.edu,Ravi Gupta,IIT Madras,Civil,2,"cloud computing,devops,aws",2026-07-31
+122,user122@student.edu,Vikram Sharma,Delhi University,IT,3,"machine learning,artificial intelligence,data science",2026-10-20
+123,user123@student.edu,Shaurya Joshi,IIT Bombay,Electrical,1,"machine learning,artificial intelligence,deep learning,neural networks",2026-03-13
+124,user124@student.edu,Aryan Joshi,BITS Pilani,Civil,1,"cloud computing,devops",2026-02-04
+125,user125@student.edu,Neha Mishra,Mumbai University,Mechanical,4,"web development,frontend",2026-02-19
+126,user126@student.edu,Abhishek Kapoor,IIT Madras,CSE,2,"data science,analytics",2025-12-13
+127,user127@student.edu,Deepak Kapoor,MIT Manipal,ECE,3,"data science,analytics,visualization",2025-12-23
+128,user128@student.edu,Aisha Chopra,BITS Pilani,Mechanical,3,"web development,frontend,coding",2026-07-04
+129,user129@student.edu,Anjali Menon,IIT Bombay,ECE,3,"web development,frontend,coding",2026-06-20
+130,user130@student.edu,Arjun Kumar,IIT Bombay,CSE,3,"web development,frontend,backend",2026-04-21
+131,user131@student.edu,Naina Chopra,Delhi University,Electrical,2,"cloud computing,devops,aws,kubernetes",2026-04-30
+132,user132@student.edu,Aman Singh,MIT Manipal,IT,2,"aws,javascript,kubernetes",2026-02-24
+133,user133@student.edu,Riya Singh,NIT Trichy,Civil,2,"machine learning,artificial intelligence,deep learning,neural networks",2026-03-23
+134,user134@student.edu,Dhruv Desai,Delhi University,CSE,2,"android,ios,entrepreneurship,kubernetes",2026-08-16
+135,user135@student.edu,Seema Sharma,IIT Bombay,Electrical,3,"data science,analytics",2026-04-19

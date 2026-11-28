@@ -1,0 +1,463 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator membership record for role-based access control.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the administrator",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified administrator email address",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted"
+        }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account profile containing academic metadata, skills, interests, and role.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified user email address",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Full display name of the user",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "User profile photo URL or compressed data URI",
+          "maxLength": 200000
+        },
+        "role": {
+          "type": "string",
+          "description": "Platform access role",
+          "enum": ["student", "organizer", "admin"]
+        },
+        "organizerVerified": {
+          "type": "boolean",
+          "description": "Whether the college organizer account has been verified by an administrator"
+        },
+        "college": {
+          "type": "string",
+          "description": "Institution or college name",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "branch": {
+          "type": "string",
+          "description": "Academic engineering or degree branch",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "year": {
+          "type": "number",
+          "description": "Current year of study (1 to 6)"
+        },
+        "cgpa": {
+          "type": "number",
+          "description": "Current cumulative grade point average (0.0 to 10.0)"
+        },
+        "interests": {
+          "type": "array",
+          "description": "List of preferred event categories and domains (max 15 items)"
+        },
+        "skills": {
+          "type": "array",
+          "description": "List of technical or creative skills (max 20 items)"
+        },
+        "pastEvents": {
+          "type": "array",
+          "description": "List of previously attended event categories or IDs (max 50 items)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of profile creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "role",
+        "college",
+        "branch",
+        "year",
+        "cgpa",
+        "interests",
+        "skills",
+        "pastEvents",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CollegeEvent": {
+      "title": "CollegeEvent",
+      "description": "Inter-college technical or cultural event published by an organizer.",
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "description": "Unique identifier for the event",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Event title",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed event description (read by RankBERT)",
+          "minLength": 10,
+          "maxLength": 2500
+        },
+        "category": {
+          "type": "string",
+          "description": "Primary event category",
+          "enum": ["AI/ML", "Web Dev", "Cyber Security", "Cultural", "Robotics", "Design"]
+        },
+        "tags": {
+          "type": "array",
+          "description": "Technical skill and topic tags (max 10 items)"
+        },
+        "organizerId": {
+          "type": "string",
+          "description": "UID of the event organizer",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "organizerName": {
+          "type": "string",
+          "description": "Display name of the organizer",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "college": {
+          "type": "string",
+          "description": "Host college name",
+          "minLength": 2,
+          "maxLength": 150
+        },
+        "date": {
+          "type": "string",
+          "description": "Event scheduled date string",
+          "minLength": 4,
+          "maxLength": 40
+        },
+        "venue": {
+          "type": "string",
+          "description": "Campus venue or online location",
+          "minLength": 2,
+          "maxLength": 150
+        },
+        "eligibilityBranches": {
+          "type": "array",
+          "description": "Eligible student branches (max 10 items)"
+        },
+        "eligibilityYears": {
+          "type": "array",
+          "description": "Eligible academic years (max 6 items)"
+        },
+        "cgpaMin": {
+          "type": "number",
+          "description": "Minimum CGPA requirement (0 to 10)"
+        },
+        "registrationFee": {
+          "type": "number",
+          "description": "Registration fee in INR (0 for free)"
+        },
+        "deadline": {
+          "type": "string",
+          "description": "Registration deadline date string",
+          "minLength": 4,
+          "maxLength": 40
+        },
+        "rules": {
+          "type": "string",
+          "description": "Participation guidelines and rules",
+          "minLength": 5,
+          "maxLength": 1500
+        },
+        "moderationStatus": {
+          "type": "string",
+          "description": "Moderation approval state",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "registeredCount": {
+          "type": "number",
+          "description": "Total number of registered students"
+        },
+        "bannerUrl": {
+          "type": "string",
+          "description": "Event banner image URL or compressed data URI",
+          "maxLength": 350000
+        },
+        "upiId": {
+          "type": "string",
+          "description": "Organizer UPI ID to link registration fee and payment QR code",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when event was created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when event was last updated"
+        }
+      },
+      "required": [
+        "eventId",
+        "title",
+        "description",
+        "category",
+        "tags",
+        "organizerId",
+        "organizerName",
+        "college",
+        "date",
+        "venue",
+        "eligibilityBranches",
+        "eligibilityYears",
+        "cgpaMin",
+        "registrationFee",
+        "deadline",
+        "rules",
+        "moderationStatus",
+        "registeredCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EventRegistration": {
+      "title": "EventRegistration",
+      "description": "Student registration record for a specific college event.",
+      "type": "object",
+      "properties": {
+        "registrationId": {
+          "type": "string",
+          "description": "Unique identifier for the registration",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "description": "UID of the registering student",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Email of the registering student",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "userName": {
+          "type": "string",
+          "description": "Display name of the registering student",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "userPhone": {
+          "type": "string",
+          "description": "Contact mobile number of the registering student",
+          "maxLength": 30
+        },
+        "userBranch": {
+          "type": "string",
+          "description": "Academic branch of the registering student",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "userCollege": {
+          "type": "string",
+          "description": "College of the registering student",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "userYear": {
+          "type": "number",
+          "description": "Academic study year of the registering student"
+        },
+        "userCgpa": {
+          "type": "number",
+          "description": "Current CGPA of the registering student"
+        },
+        "eventId": {
+          "type": "string",
+          "description": "Target event ID",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventTitle": {
+          "type": "string",
+          "description": "Target event title",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "eventCategory": {
+          "type": "string",
+          "description": "Target event category",
+          "enum": ["AI/ML", "Web Dev", "Cyber Security", "Cultural", "Robotics", "Design"]
+        },
+        "organizerId": {
+          "type": "string",
+          "description": "UID of the event organizer",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "description": "Lifecycle status of the registration",
+          "enum": ["registered", "attended", "cancelled"]
+        },
+        "amountPaid": {
+          "type": "number",
+          "description": "Registration fee paid in INR"
+        },
+        "paymentStatus": {
+          "type": "string",
+          "description": "Fee payment confirmation state",
+          "enum": ["paid", "free"]
+        },
+        "transactionId": {
+          "type": "string",
+          "description": "UPI or institutional payment transaction reference ID",
+          "maxLength": 100
+        },
+        "registeredAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of registration"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of status update"
+        }
+      },
+      "required": [
+        "registrationId",
+        "userId",
+        "userEmail",
+        "userName",
+        "userBranch",
+        "userCollege",
+        "eventId",
+        "eventTitle",
+        "eventCategory",
+        "organizerId",
+        "status",
+        "registeredAt",
+        "updatedAt"
+      ]
+    },
+    "UserInteraction": {
+      "title": "UserInteraction",
+      "description": "Telemetry log of student interactions (views, clicks, registrations, feedback) for recommendation feedback.",
+      "type": "object",
+      "properties": {
+        "interactionId": {
+          "type": "string",
+          "description": "Unique interaction record ID",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "description": "UID of the student performing the interaction",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventId": {
+          "type": "string",
+          "description": "Target event ID",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "description": "Interaction event type",
+          "enum": ["view", "click", "register", "feedback"]
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of interaction"
+        }
+      },
+      "required": ["interactionId", "userId", "eventId", "type", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": "AdminRecord",
+      "description": "Administrator registry collection."
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profiles containing academic metadata, interests, skills, and role."
+    },
+    "/events/{eventId}": {
+      "schema": "CollegeEvent",
+      "description": "Inter-college events created by organizers and moderated by admins."
+    },
+    "/registrations/{registrationId}": {
+      "schema": "EventRegistration",
+      "description": "Student event registrations linked to users and events."
+    },
+    "/interactions/{interactionId}": {
+      "schema": "UserInteraction",
+      "description": "User interaction logs for recommendation feedback loops."
+    }
+  }
+}

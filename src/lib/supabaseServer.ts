@@ -1,0 +1,14 @@
+
+import { createClient } from '@supabase/supabase-js';
+
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseSecretKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+if (!supabaseUrl || !supabaseSecretKey) {
+  throw new Error('Missing Supabase backend environment variables');
+}
+
+export const supabaseServer = createClient(
+  supabaseUrl,
+  supabaseSecretKey
+);

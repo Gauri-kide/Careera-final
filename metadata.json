@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Careerra",
+  "description": "AI-driven inter-college event discovery and registration platform with event recommendations ranked by a fine-tuned RankBERT (BERT cross-encoder).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

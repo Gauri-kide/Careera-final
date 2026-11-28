@@ -1,0 +1,88 @@
+{
+  "algorithm": "RankBERT",
+  "model": {
+    "base_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "base_type": "pretrained",
+    "pretrained": true,
+    "n_params": 22713601,
+    "best_epoch": 1,
+    "trained_at": "2026-11-27T15:53:09"
+  },
+  "dataset": "synthetic",
+  "protocol": "per-student ranking of all events not registered in TRAIN; relevant = held-out TEST registrations",
+  "split": {
+    "train_registrations": 1757,
+    "test_registrations": 440,
+    "n_events": 35,
+    "n_eval_users": 111
+  },
+  "metrics": {
+    "precision@5": 0.5279,
+    "recall@5": 0.7254,
+    "ndcg@5": 0.8187,
+    "map@5": 0.7768,
+    "hit_rate@5": 0.9279,
+    "coverage@5": 1.0,
+    "precision@10": 0.3631,
+    "recall@10": 0.8981,
+    "ndcg@10": 0.8556,
+    "map@10": 0.8015,
+    "hit_rate@10": 0.955,
+    "coverage@10": 1.0,
+    "mrr": 0.8999,
+    "n_eval_users": 111,
+    "auc": 0.8604
+  },
+  "random_ranking_reference": {
+    "ndcg@5": 0.3569,
+    "precision@10": 0.2775,
+    "ndcg@10": 0.4388,
+    "hit_rate@10": 0.7477,
+    "mrr": 0.4797
+  },
+  "score_separation": {
+    "mean_probability_relevant": 0.5676,
+    "mean_probability_other": 0.1948
+  },
+  "latency_ms_per_request": {
+    "mean": 146.4,
+    "p95": 224.6,
+    "candidates_per_request": 35
+  },
+  "training_history": [
+    {
+      "epoch": 0,
+      "train_loss": null,
+      "val_ndcg@10": 0.6591799504367601,
+      "val_hit_rate@10": 0.9626168224299065,
+      "val_mrr": 0.6519579330326993,
+      "val_auc": 0.7714127971563126
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.794124635722902,
+      "val_ndcg@10": 0.7159605759483831,
+      "val_hit_rate@10": 0.9813084112149533,
+      "val_mrr": 0.6844826098097125,
+      "val_auc": 0.8180083845238596
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5022267512600831,
+      "val_ndcg@10": 0.7090080526811562,
+      "val_hit_rate@10": 0.9813084112149533,
+      "val_mrr": 0.6715543801992401,
+      "val_auc": 0.8211188559296524
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.4704573768858958,
+      "val_ndcg@10": 0.7097705579601831,
+      "val_hit_rate@10": 0.9813084112149533,
+      "val_mrr": 0.6739507896049951,
+      "val_auc": 0.8251197839629022
+    }
+  ],
+  "evaluated_at": "2026-11-27T15:54:29",
+  "note": "Synthetic registrations are generated from interest/tag overlap, so absolute numbers are optimistic; judge the lift over the random reference and re-evaluate on real app data."
+}

@@ -1,0 +1,36 @@
+id,category,tags,train_registrations
+1,AI & Machine Learning,"machine learning,deep learning,neural networks,python,ai",54
+2,AI & Machine Learning,"artificial intelligence,ethics,fairness,responsible ai",44
+3,AI & Machine Learning,"nlp,machine learning,artificial intelligence,deep learning,transformers",53
+4,AI & Machine Learning,"computer vision,machine learning,deep learning,image processing",47
+5,AI & Machine Learning,"reinforcement learning,machine learning,artificial intelligence,algorithms",48
+6,Web Development,"web development,frontend,backend,javascript,react",50
+7,Web Development,"frontend,css,ui design,web development,ux",47
+8,Web Development,"backend,api,database,web development,graphql",54
+9,Web Development,"web development,performance,optimization,frontend,tools",45
+10,Data Science,"data science,statistics,python,machine learning,analytics",53
+11,Data Science,"data science,visualization,analytics,python,storytelling",53
+12,Data Science,"data science,analytics,forecasting,python,statistics",52
+13,Data Science,"data science,big data,spark,distributed computing,analytics",49
+14,Cloud & DevOps,"cloud computing,aws,devops,infrastructure",52
+15,Cloud & DevOps,"kubernetes,devops,containers,infrastructure,cloud computing",44
+16,Cloud & DevOps,"devops,ci/cd,automation,infrastructure,tools",53
+17,Cloud & DevOps,"infrastructure,devops,cloud computing,terraform,automation",57
+18,Mobile Development,"mobile apps,flutter,app development,android,ios",52
+19,Mobile Development,"mobile apps,react native,javascript,app development",48
+20,Mobile Development,"ios,swift,mobile apps,app development",52
+21,Entrepreneurship & Startups,"entrepreneurship,startups,product,innovation,business",54
+22,Entrepreneurship & Startups,"entrepreneurship,startups,fundraising,business,leadership",49
+23,Entrepreneurship & Startups,"entrepreneurship,startups,tech,innovation,business",54
+24,Cybersecurity,"cybersecurity,security,web development,testing",46
+25,Cybersecurity,"cybersecurity,hacking,network security,infrastructure",43
+26,Advanced Topics,"architecture,microservices,software engineering,distributed systems",54
+27,Advanced Topics,"software engineering,devops,best practices,production",51
+28,Advanced Topics,"software engineering,open source,collaboration,coding",46
+29,Advanced Topics,"system design,interviews,architecture,software engineering",53
+30,Advanced Topics,"blockchain,web3,smart contracts,cryptocurrency",46
+31,Advanced Topics,"iot,embedded systems,hardware,electronics",48
+32,Advanced Topics,"graphql,api,backend,web development",48
+33,Advanced Topics,"testing,quality assurance,software engineering,devops",54
+34,Advanced Topics,"career,leadership,professional development,business",49
+35,Advanced Topics,"functional programming,scala,software engineering,backend",55

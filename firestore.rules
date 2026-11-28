@@ -1,0 +1,331 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // =========================================================================
+    // Phase 3: Global Hardened Primitives
+    // =========================================================================
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isBootstrappedAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email == 'admin@careerra.edu' ||
+        request.auth.token.email == 'krishnasayam943@gmail.com' ||
+        request.auth.token.email == 'namitsvinode@gmail.com' ||
+        request.auth.token.email == 'gawlianurag6@gmail.com'
+      );
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isValidStringArray(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || (arr[0] is string && arr[0].size() <= 100));
+    }
+
+    function isValidNumberArray(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || arr[0] is number);
+    }
+
+    // =========================================================================
+    // Validation Blueprints (Pillar 2: The "Anti-Update-Gap")
+    // =========================================================================
+
+    function isValidAdminRecord(data, adminId) {
+      return data.keys().hasAll(['uid', 'email', 'grantedAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'grantedAt']) &&
+        data.uid is string && data.uid == adminId && isValidId(data.uid) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 254 &&
+        data.grantedAt is timestamp;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'email', 'displayName', 'role', 'college', 'branch',
+          'year', 'cgpa', 'interests', 'skills', 'pastEvents', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'email', 'displayName', 'photoUrl', 'role', 'organizerVerified', 'college', 'branch',
+          'year', 'cgpa', 'interests', 'skills', 'pastEvents', 'createdAt', 'updatedAt'
+        ]) &&
+        data.uid is string && data.uid == userId && isValidId(data.uid) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 254 &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100 &&
+        (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 200000)) &&
+        data.role is string && data.role in ['student', 'organizer', 'admin'] &&
+        (!('organizerVerified' in data) || data.organizerVerified is bool) &&
+        data.college is string && data.college.size() >= 1 && data.college.size() <= 150 &&
+        data.branch is string && data.branch.size() >= 1 && data.branch.size() <= 80 &&
+        data.year is number && data.year >= 1 && data.year <= 6 &&
+        data.cgpa is number && data.cgpa >= 0 && data.cgpa <= 10 &&
+        isValidStringArray(data.interests, 15) &&
+        isValidStringArray(data.skills, 20) &&
+        isValidStringArray(data.pastEvents, 50) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    match /test/connection {
+      allow read: if true;
+    }
+
+    function isValidCollegeEvent(data, eventId) {
+      return data.keys().hasAll([
+          'eventId', 'title', 'description', 'category', 'tags',
+          'organizerId', 'organizerName', 'college', 'date', 'venue',
+          'eligibilityBranches', 'eligibilityYears', 'cgpaMin',
+          'registrationFee', 'deadline', 'rules', 'moderationStatus',
+          'registeredCount', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'eventId', 'title', 'description', 'category', 'tags',
+          'organizerId', 'organizerName', 'college', 'date', 'venue',
+          'eligibilityBranches', 'eligibilityYears', 'cgpaMin',
+          'registrationFee', 'deadline', 'rules', 'moderationStatus',
+          'registeredCount', 'bannerUrl', 'imageKey', 'upiId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.eventId is string && data.eventId == eventId && isValidId(data.eventId) &&
+        data.title is string && data.title.size() >= 3 && data.title.size() <= 160 &&
+        data.description is string && data.description.size() >= 10 && data.description.size() <= 2500 &&
+        data.category is string && data.category in ['AI/ML', 'Web Dev', 'Cyber Security', 'Cultural', 'Robotics', 'Design'] &&
+        isValidStringArray(data.tags, 10) &&
+        data.organizerId is string && isValidId(data.organizerId) &&
+        data.organizerName is string && data.organizerName.size() >= 1 && data.organizerName.size() <= 120 &&
+        data.college is string && data.college.size() >= 2 && data.college.size() <= 150 &&
+        data.date is string && data.date.size() >= 4 && data.date.size() <= 40 &&
+        data.venue is string && data.venue.size() >= 2 && data.venue.size() <= 150 &&
+        isValidStringArray(data.eligibilityBranches, 10) &&
+        isValidNumberArray(data.eligibilityYears, 6) &&
+        data.cgpaMin is number && data.cgpaMin >= 0 && data.cgpaMin <= 10 &&
+        data.registrationFee is number && data.registrationFee >= 0 && data.registrationFee <= 100000 &&
+        data.deadline is string && data.deadline.size() >= 4 && data.deadline.size() <= 40 &&
+        data.rules is string && data.rules.size() >= 5 && data.rules.size() <= 1500 &&
+        data.moderationStatus is string && data.moderationStatus in ['pending', 'approved', 'rejected'] &&
+        data.registeredCount is number && data.registeredCount >= 0 && data.registeredCount <= 100000 &&
+        (!('bannerUrl' in data) || (data.bannerUrl is string && data.bannerUrl.size() <= 350000)) &&
+        (!('imageKey' in data) || (data.imageKey is string && data.imageKey.size() <= 50)) &&
+        (!('upiId' in data) || (data.upiId is string && data.upiId.size() <= 80)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidEventRegistration(data, registrationId) {
+      return data.keys().hasAll([
+          'registrationId', 'userId', 'userEmail', 'userName', 'userBranch',
+          'userCollege', 'eventId', 'eventTitle', 'eventCategory',
+          'organizerId', 'status', 'registeredAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'registrationId', 'userId', 'userEmail', 'userName', 'userPhone', 'userBranch',
+          'userCollege', 'userYear', 'userCgpa', 'eventId', 'eventTitle', 'eventCategory',
+          'organizerId', 'status', 'amountPaid', 'paymentStatus', 'transactionId', 'registeredAt', 'updatedAt'
+        ]) &&
+        data.registrationId is string && data.registrationId == registrationId && isValidId(data.registrationId) &&
+        data.userId is string && isValidId(data.userId) &&
+        data.userEmail is string && data.userEmail.size() >= 3 && data.userEmail.size() <= 254 &&
+        data.userName is string && data.userName.size() >= 1 && data.userName.size() <= 100 &&
+        (!('userPhone' in data) || (data.userPhone is string && data.userPhone.size() <= 30)) &&
+        data.userBranch is string && data.userBranch.size() >= 1 && data.userBranch.size() <= 80 &&
+        data.userCollege is string && data.userCollege.size() >= 1 && data.userCollege.size() <= 150 &&
+        (!('userYear' in data) || (data.userYear is number && data.userYear >= 1 && data.userYear <= 6)) &&
+        (!('userCgpa' in data) || (data.userCgpa is number && data.userCgpa >= 0 && data.userCgpa <= 10)) &&
+        data.eventId is string && isValidId(data.eventId) &&
+        data.eventTitle is string && data.eventTitle.size() >= 1 && data.eventTitle.size() <= 160 &&
+        data.eventCategory is string && data.eventCategory in ['AI/ML', 'Web Dev', 'Cyber Security', 'Cultural', 'Robotics', 'Design'] &&
+        data.organizerId is string && isValidId(data.organizerId) &&
+        data.status is string && data.status in ['registered', 'attended', 'cancelled'] &&
+        (!('amountPaid' in data) || (data.amountPaid is number && data.amountPaid >= 0 && data.amountPaid <= 100000)) &&
+        (!('paymentStatus' in data) || (data.paymentStatus is string && data.paymentStatus in ['paid', 'free'])) &&
+        (!('transactionId' in data) || (data.transactionId is string && data.transactionId.size() <= 100)) &&
+        data.registeredAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidUserInteraction(data, interactionId) {
+      return data.keys().hasAll(['interactionId', 'userId', 'eventId', 'type', 'timestamp']) &&
+        data.keys().hasOnly(['interactionId', 'userId', 'eventId', 'type', 'timestamp']) &&
+        data.interactionId is string && data.interactionId == interactionId && isValidId(data.interactionId) &&
+        data.userId is string && isValidId(data.userId) &&
+        data.eventId is string && isValidId(data.eventId) &&
+        data.type is string && data.type in ['view', 'click', 'register', 'feedback'] &&
+        data.timestamp is timestamp;
+    }
+
+    // =========================================================================
+    // Collection Match Blocks
+    // =========================================================================
+
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && isValidId(adminId) && (request.auth.uid == adminId || isAdmin());
+      allow list: if false;
+      allow create: if isSignedIn() && isValidId(adminId) && isValidAdminRecord(incoming(), adminId) &&
+        (incoming().grantedAt is timestamp) && (request.auth.uid == adminId || isAdmin());
+      allow update: if isSignedIn() && isValidId(adminId) && isValidAdminRecord(incoming(), adminId) &&
+        incoming().uid == existing().uid && incoming().grantedAt == existing().grantedAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['email']) && isAdmin();
+      allow delete: if isSignedIn() && isValidId(adminId) && isAdmin();
+    }
+
+    match /users/{userId} {
+      // PII Protection: Only the owner or a verified admin can read user profiles
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if isSignedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+
+      allow create: if isSignedIn() && isValidId(userId) && isValidUserProfile(incoming(), userId) &&
+        (incoming().createdAt is timestamp) && (incoming().updatedAt is timestamp) && (
+          (request.auth.uid == userId && incoming().role in ['student', 'organizer', 'admin']) ||
+          isAdmin()
+        );
+
+      allow update: if isSignedIn() && isValidId(userId) && isValidUserProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        (incoming().updatedAt is timestamp) && (
+          // Action 1: User updates their own academic profile, skills, interests, pastEvents (cannot escalate to admin)
+          (request.auth.uid == userId &&
+            incoming().email == existing().email &&
+            (incoming().role == existing().role || (existing().role in ['student', 'organizer'] && incoming().role in ['student', 'organizer'])) &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName', 'photoUrl', 'role', 'college', 'branch', 'year', 'cgpa',
+              'interests', 'skills', 'pastEvents', 'updatedAt'
+            ])
+          ) ||
+          // Action 2: Admin role management or moderation update
+          isAdmin()
+        );
+
+      allow delete: if isSignedIn() && isValidId(userId) && isAdmin();
+    }
+
+    match /events/{eventId} {
+      allow get: if isValidId(eventId);
+      allow list: if true;
+
+      allow create: if isSignedIn() && isValidId(eventId) && isValidCollegeEvent(incoming(), eventId) &&
+        (incoming().createdAt is timestamp) &&
+        (incoming().updatedAt is timestamp) && (
+          (incoming().organizerId == request.auth.uid &&
+            (incoming().moderationStatus == 'approved' || incoming().moderationStatus == 'pending')) ||
+          isAdmin()
+        );
+
+      allow update: if isSignedIn() && isValidId(eventId) && isValidCollegeEvent(incoming(), eventId) &&
+        incoming().eventId == existing().eventId &&
+        incoming().organizerId == existing().organizerId &&
+        incoming().createdAt == existing().createdAt &&
+        (incoming().updatedAt is timestamp) && (
+          // Action 1: Organizer edits event details (only if not terminal 'rejected')
+          (existing().organizerId == request.auth.uid &&
+            existing().moderationStatus != 'rejected' &&
+            incoming().moderationStatus == existing().moderationStatus &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'description', 'category', 'tags', 'college',
+              'date', 'venue', 'eligibilityBranches', 'eligibilityYears',
+              'cgpaMin', 'registrationFee', 'deadline', 'rules', 'bannerUrl', 'updatedAt'
+            ])
+          ) ||
+          // Action 2: Registration counter update on registration / cancellation
+          ((existing().moderationStatus == 'approved' || existing().moderationStatus == 'pending') &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['registeredCount', 'updatedAt'])
+          ) ||
+          // Action 3: Admin moderation & full override
+          isAdmin()
+        );
+
+      allow delete: if isSignedIn() && isValidId(eventId) && (
+        existing().organizerId == request.auth.uid || isAdmin()
+      );
+    }
+
+    match /registrations/{registrationId} {
+      allow get: if isSignedIn() && isValidId(registrationId) && (
+        resource.data.userId == request.auth.uid ||
+        resource.data.organizerId == request.auth.uid ||
+        isAdmin()
+      );
+      allow list: if isSignedIn() && (
+        resource.data.userId == request.auth.uid ||
+        resource.data.organizerId == request.auth.uid ||
+        isAdmin()
+      );
+
+      allow create: if isSignedIn() && isValidId(registrationId) && isValidEventRegistration(incoming(), registrationId) &&
+        (incoming().registeredAt is timestamp) &&
+        (incoming().updatedAt is timestamp) && (
+          (incoming().userId == request.auth.uid &&
+            registrationId == request.auth.uid + '_' + incoming().eventId &&
+            incoming().status == 'registered'
+          ) ||
+          isAdmin()
+        );
+
+      allow update: if isSignedIn() && isValidId(registrationId) && isValidEventRegistration(incoming(), registrationId) &&
+        incoming().registrationId == existing().registrationId &&
+        incoming().userId == existing().userId &&
+        incoming().eventId == existing().eventId &&
+        incoming().organizerId == existing().organizerId &&
+        incoming().registeredAt == existing().registeredAt &&
+        (incoming().updatedAt is timestamp) && (
+          // Action 1: Student cancels an active registration
+          (existing().userId == request.auth.uid &&
+            existing().status == 'registered' &&
+            incoming().status == 'cancelled' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          ) ||
+          // Action 2: Organizer marks attendance on an active registration
+          (existing().organizerId == request.auth.uid &&
+            existing().status == 'registered' &&
+            incoming().status == 'attended' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          ) ||
+          // Action 3: Admin override
+          isAdmin()
+        );
+
+      allow delete: if isSignedIn() && isValidId(registrationId) && (
+        existing().userId == request.auth.uid || isAdmin()
+      );
+    }
+
+    match /interactions/{interactionId} {
+      allow get: if isSignedIn() && isValidId(interactionId) && (
+        resource.data.userId == request.auth.uid ||
+        isAdmin()
+      );
+      allow list: if isSignedIn() && (
+        resource.data.userId == request.auth.uid ||
+        isAdmin()
+      );
+
+      allow create: if isSignedIn() && isValidId(interactionId) && isValidUserInteraction(incoming(), interactionId) &&
+        (incoming().timestamp is timestamp) && (
+          incoming().userId == request.auth.uid || isAdmin()
+        );
+
+      allow update: if false;
+      allow delete: if isSignedIn() && isValidId(interactionId) && isAdmin();
+    }
+  }
+}
